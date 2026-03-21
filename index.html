@@ -23988,22 +23988,31 @@ function toggleDetail(btn) {
 let aiActiveIndustry = 'all';
 let aiActiveTask = 'all';
 
+function resetAiBtnStyle(b) {
+  b.classList.remove('active','bg-blue-600','text-white','border-blue-600');
+  b.classList.add('bg-white','text-gray-600','border-gray-200');
+  b.style.background = '';
+  b.style.borderColor = '';
+  b.style.color = '';
+}
+function activateAiBtn(btn, color) {
+  btn.classList.add('active');
+  btn.classList.remove('bg-white','text-gray-600','border-gray-200');
+  if (color) {
+    btn.style.background = color;
+    btn.style.borderColor = color;
+    btn.style.color = '#fff';
+  } else {
+    btn.classList.add('bg-blue-600','text-white','border-blue-600');
+  }
+}
+
 document.querySelectorAll('.ai-industry-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     aiActiveIndustry = btn.dataset.industry;
-    document.querySelectorAll('.ai-industry-btn').forEach(b => {
-      b.classList.remove('active');
-      b.style.background = '';
-      b.style.borderColor = '';
-      b.style.color = '';
-    });
-    btn.classList.add('active');
-    if (btn.dataset.industry !== 'all') {
-      const c = btn.dataset.color || '#3b82f6';
-      btn.style.background = c;
-      btn.style.borderColor = c;
-      btn.style.color = '#fff';
-    }
+    document.querySelectorAll('.ai-industry-btn').forEach(b => resetAiBtnStyle(b));
+    const c = btn.dataset.industry === 'all' ? null : (btn.dataset.color || '#3b82f6');
+    activateAiBtn(btn, c);
     applyAiFilters();
   });
 });
@@ -24011,8 +24020,8 @@ document.querySelectorAll('.ai-industry-btn').forEach(btn => {
 document.querySelectorAll('.ai-task-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     aiActiveTask = btn.dataset.task;
-    document.querySelectorAll('.ai-task-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.ai-task-btn').forEach(b => resetAiBtnStyle(b));
+    activateAiBtn(btn, null);
     applyAiFilters();
   });
 });
@@ -24054,10 +24063,29 @@ function applyAiFilters() {
 let dgActiveInd = 'all';
 let dgActiveTask = 'all';
 
+function resetDgBtnStyle(b) {
+  b.classList.remove('active');
+  b.style.background = '';
+  b.style.borderColor = '';
+  b.style.color = '';
+}
+function activateDgBtn(btn, color) {
+  btn.classList.add('active');
+  if (color) {
+    btn.style.background = color;
+    btn.style.borderColor = color;
+    btn.style.color = '#fff';
+  } else {
+    btn.style.background = '#1e40af';
+    btn.style.borderColor = '#1e40af';
+    btn.style.color = '#fff';
+  }
+}
+
 document.querySelectorAll('.dg-ind-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.dg-ind-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.dg-ind-btn').forEach(b => resetDgBtnStyle(b));
+    activateDgBtn(btn, btn.dataset.value === 'all' ? null : (btn.dataset.color || null));
     dgActiveInd = btn.dataset.value;
     applyDgFilters();
   });
@@ -24065,8 +24093,8 @@ document.querySelectorAll('.dg-ind-btn').forEach(btn => {
 
 document.querySelectorAll('.dg-task-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.dg-task-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.dg-task-btn').forEach(b => resetDgBtnStyle(b));
+    activateDgBtn(btn, null);
     dgActiveTask = btn.dataset.value;
     applyDgFilters();
   });
